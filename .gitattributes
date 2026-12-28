@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jar binary
+*.doc binary
+*.docx binary
+*.ppt binary
+*.pptx binary
+*.xlsx binary
+tests/e2e/samples/* -text

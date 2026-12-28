@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PDF Reader &amp; Maker</title>
+    <meta name="description" content="Offline-first PDF scanner, creator, compressor, reader, and document manager." />
+    <meta property="og:title" content="PDF Reader &amp; Maker" />
+    <meta property="og:description" content="Offline-first PDF scanner, creator, compressor, reader, and document manager." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Blocks any request to the internet, so documents cannot leave the device. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'self'" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

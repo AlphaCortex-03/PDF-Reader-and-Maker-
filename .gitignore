@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+public/pdfjs/
+public/ocr/
+android/keystore.properties
+*.jks
+*.keystore

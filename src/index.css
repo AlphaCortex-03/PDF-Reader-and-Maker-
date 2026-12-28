@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --sat: max(env(safe-area-inset-top, 0px), var(--sat-px, 0px));
+  --sab: max(env(safe-area-inset-bottom, 0px), var(--sab-px, 0px));
+  --sal: max(env(safe-area-inset-left, 0px), var(--sal-px, 0px));
+  --sar: max(env(safe-area-inset-right, 0px), var(--sar-px, 0px));
+  color-scheme: light;
+  --stage: #dde7f5;
+  --bg: #f1f5fc;
+  --sf: #ffffff;
+  --sf2: #e6edf8;
+  --ink: #0f172a;
+  --mut: #64748b;
+  --pr: #1a73e8;
+  --prd: #0f4fb8;
+  --bd: rgba(15, 23, 42, 0.08);
+  --gl: rgba(255, 255, 255, 0.68);
+  --gb: rgba(255, 255, 255, 0.92);
+  --sh: 0 10px 22px -10px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  --hero: linear-gradient(135deg, #3b93ff, #1a73e8 45%, #0b3a8c);
+  --g1: rgba(26, 115, 232, 0.28);
+  --g2: rgba(251, 191, 36, 0.22);
+  --fab: linear-gradient(145deg, #3b93ff, #1a73e8 55%, #0f4fb8);
+}
+
+:root[data-theme="golden"] {
+  color-scheme: light;
+  --stage: #efe3c6;
+  --bg: #faf4e6;
+  --sf: #fffdf7;
+  --sf2: #f3e8cf;
+  --ink: #231b10;
+  --mut: #7e6b4f;
+  --pr: #b7791f;
+  --prd: #8c580d;
+  --bd: rgba(146, 102, 26, 0.14);
+  --gl: rgba(255, 252, 242, 0.72);
+  --gb: rgba(255, 253, 245, 0.95);
+  --hero: linear-gradient(135deg, #e5ad45, #b7791f 50%, #6b4005);
+  --g1: rgba(217, 155, 56, 0.34);
+  --g2: rgba(244, 114, 182, 0.1);
+  --fab: linear-gradient(145deg, #e5ad45, #b7791f 55%, #8c580d);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --stage: #060b15;
+  --bg: #0a111f;
+  --sf: #111a2b;
+  --sf2: #1b2740;
+  --ink: #eaf0fa;
+  --mut: #93a2b8;
+  --pr: #4c9aff;
+  --prd: #1a73e8;
+  --bd: rgba(255, 255, 255, 0.09);
+  --gl: rgba(24, 36, 58, 0.68);
+  --gb: rgba(255, 255, 255, 0.12);
+  --sh: 0 12px 24px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --hero: linear-gradient(135deg, #2f78e0, #1a4fa8 50%, #0b2a66);
+  --g1: rgba(76, 154, 255, 0.24);
+  --g2: rgba(249, 171, 0, 0.1);
+  --fab: linear-gradient(145deg, #3b93ff, #1a73e8 55%, #0f4fb8);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter Variable", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: radial-gradient(circle at 18% 8%, var(--sf), transparent 50%), var(--stage);
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pr);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ambient-bg {
+  background:
+    radial-gradient(60% 35% at 95% 4%, var(--g1), transparent),
+    radial-gradient(50% 28% at 0% 42%, var(--g2), transparent),
+    radial-gradient(60% 35% at 100% 85%, var(--g1), transparent),
+    var(--bg);
+}
+
+.gl {
+  background: var(--gl);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--gb);
+  box-shadow: var(--sh);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s;
+}
+
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--s, 42px);
+  height: var(--s, 42px);
+  border-radius: 31%;
+  color: #fff;
+  background: linear-gradient(145deg, var(--a), var(--b));
+  box-shadow:
+    0 8px 16px -5px color-mix(in srgb, var(--b) 75%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.14);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sq::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 50%);
+  pointer-events: none;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--hero);
+  box-shadow: 0 20px 34px -16px var(--pr), inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
+}
+
+.hero-card::before,
+.hero-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.hero-card::before {
+  width: 240px;
+  height: 240px;
+  right: -70px;
+  top: -90px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.hero-card::after {
+  width: 160px;
+  height: 160px;
+  right: -25px;
+  bottom: -80px;
+}
+
+.beam {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px 2px #fff;
+  animation: beamSweep 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes beamSweep {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(60px);
+  }
+}
+
+@keyframes starPop {
+  50% {
+    transform: scale(1.5) rotate(12deg);
+  }
+}
+
+.star-pop {
+  animation: starPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-in {
+  animation: screenIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sheetItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sheet-stagger {
+  animation: sheetItemIn 0.36s calc(0.05s * var(--k, 0)) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tactile:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+  .hover-lift:hover .sq {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A short blink when a page is photographed. */
+.shutter-flash { opacity: 0; animation: shutter-flash 180ms ease-out; }
+@keyframes shutter-flash { from { opacity: 0.75; } to { opacity: 0; } }
